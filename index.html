@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Waypoint</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body style="--accent:#a34118;--tint:#ffeadb">
+<header><b><span class="logo">03</span>Waypoint</b><small>SEARCH ALGORITHMS</small></header>
+<h1>Find the cheapest path</h1>
+<p>Draw a weighted terrain map and compare the work two optimal search algorithms perform.</p>
+<main>
+  <section class="panel"><h2>Terrain editor</h2>
+<label>Paint tool<select id="brush">
+<option value="#">Wall · blocked</option><option value=".">Road · 1</option><option value="5">Marsh · 5</option><option value="S">Move start</option><option value="G">Move goal</option>
+</select></label>
+<p>Tap a tile to paint or drag across the map. Use the move tools for S and G.</p>
+<label>Visualize<select id="algorithm"><option>A*</option><option>Dijkstra</option></select></label>
+<button class="primary" id="play">Replay search →</button>
+<label>Step <span id="count"></span><input type="range" id="step" min="0" value="0"></label>
+<details><summary>Map text</summary>
+<label>Use . # 5 S G<textarea id="map" rows="10" wrap="off" maxlength="1000"></textarea></label>
+<button id="apply">Apply map</button>
+</details>
+<button id="empty">Clear terrain</button>
+<hr>
+
+    <div class="row"><button id="reset">Load example</button><button id="export">Export JSON ↓</button></div>
+    <div id="error" role="alert"></div>
+  </section>
+  <section class="panel" id="output" aria-label="Results"></section>
+</main>
+<footer><span>ASTRA LABS　 /　 23 DEC 2026</span><span>Runs locally · Reload to reset</span></footer>
+<script src="common.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
